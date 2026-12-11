@@ -106,13 +106,13 @@ def legend(fig, rect, vmin, vmax, name, unit, cmap=SIMAXIS_CMAP, saturated=True,
         lab = f"{tr(v, 0)}" + (" +" if (i == 0 and saturated) else "")
         ax.text(1.25, 1 - i / (n - 1), lab, transform=ax.transAxes, va="center", ha="left",
                 fontsize=24, family=FONT, weight=300, color=TXT)
-    ax.text(0, 1.04, f"{name} [{unit}]", transform=ax.transAxes, fontsize=24,
-            family=FONT, weight=400, color=GRAY, va="bottom")
+    ax.text(0.5, 1.04, f"{name} [{unit}]", transform=ax.transAxes, fontsize=24,
+            family=FONT, weight=400, color=GRAY, va="bottom", ha="center")
     return ax
 
 
-def hot_ring(ax, x, y, r, text, color="#39FF14"):
+def hot_ring(ax, x, y, r, text, color="#39FF14", dy=1):
     ax.add_patch(plt.Circle((x, y), r, fill=False, color=color, lw=3))
-    ax.annotate(text, (x + r * 0.7, y + r * 0.7), (x + r * 2.2, y + r * 2.4),
+    ax.annotate(text, (x + r * 0.7, y + dy * r * 0.7), (x + r * 2.2, y + dy * r * 2.4),
                 color=color, fontsize=24, family=FONT, weight=600,
-                arrowprops=dict(arrowstyle="-", color=color, lw=1.5))
+                va="center", arrowprops=dict(arrowstyle="-", color=color, lw=1.5))
